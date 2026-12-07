@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Feedback Management System</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#243047;background:#f5f7fb;line-height:1.55}
+header{background:#fff;border-bottom:1px solid #dfe5ef}.nav{max-width:1080px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:700;color:#234da5;text-decoration:none}.navlinks{display:flex;gap:8px;flex-wrap:wrap}.navlinks a{color:#34415a;text-decoration:none;padding:8px 11px;border-radius:7px;font-size:14px}.navlinks a:hover,.navlinks a.active{background:#eaf0ff;color:#214da8}
+/* College branding header */
+.brand{display:flex;align-items:center;gap:12px;min-width:260px;color:#172554;text-decoration:none}
+.college-logo{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1d4ed8,#172554);color:#fff;border:3px solid #dbeafe;font-size:15px;font-weight:800;letter-spacing:1px;box-shadow:0 2px 6px #17255422}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.college-name{font-size:18px;font-weight:800;color:#172554}
+.system-name{font-size:12px;font-weight:600;color:#64748b;margin-top:4px}
+@media(max-width:700px){.brand{min-width:0}.college-logo{width:44px;height:44px;flex-basis:44px}.college-name{font-size:15px}.system-name{font-size:11px}}
+main{max-width:1080px;margin:30px auto;padding:0 20px;min-height:65vh}.hero,.panel{background:#fff;border:1px solid #e0e6ef;border-radius:12px;padding:28px;margin-bottom:20px}.hero{padding:48px 32px;background:#edf3ff}.hero h1{font-size:34px;line-height:1.2;margin:0 0 12px}.hero p{max-width:650px;color:#56647c}.eyebrow{color:#2855b5;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.7px}
+h1,h2,h3{color:#1d2b45}h2{margin:0 0 15px;font-size:23px}h3{margin:0 0 8px}.muted{color:#68758b;font-size:14px}.btn{display:inline-block;background:#2856bd;color:#fff;text-decoration:none;border:0;border-radius:7px;padding:11px 17px;font-weight:700;cursor:pointer}.btn:hover{background:#1d449b}.btn.light{background:#e9efff;color:#244da8}.btn.red{background:#b93636}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:#fff;border:1px solid #e0e6ef;border-radius:10px;padding:20px}.feature .symbol{font-size:25px;margin-bottom:8px}
+label{display:block;font-weight:700;font-size:14px;margin:13px 0 6px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd4e2;border-radius:7px;background:white;font:inherit;color:#243047}textarea{min-height:120px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-actions{margin-top:18px}.notice{padding:11px 13px;border-radius:7px;background:#e9f7ed;color:#176638;margin-top:12px}.notice.error{background:#fff0f0;color:#a22}
+footer{background:#fff;border-top:1px solid #dfe5ef;padding:20px;text-align:center;color:#68758b;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat{background:#f1f5ff;padding:16px;border-radius:8px}.stat span{display:block;color:#64718a;font-size:13px}.stat strong{font-size:25px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.toolbar input,.toolbar select{width:auto;min-width:170px}.feedback-item{border:1px solid #e0e6ef;border-radius:9px;padding:15px;margin:12px 0;background:#fff}.feedback-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.tag{display:inline-block;background:#edf1f7;padding:4px 9px;border-radius:20px;font-size:12px;margin-right:5px}.status{display:inline-block;border-radius:20px;padding:4px 9px;font-size:12px;background:#fff2d8;color:#805400}.status.Reviewing{background:#eaf0ff;color:#244da8}.status.Resolved{background:#e7f7ec;color:#176638}.feedback-item p{white-space:pre-wrap}.feedback-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.feedback-actions select{width:auto;padding:7px}.empty{text-align:center;padding:28px;color:#68758b}.small{font-size:12px;color:#68758b}
+@media(max-width:700px){.cards,.stats,.form-grid{grid-template-columns:1fr}.hero{padding:30px 22px}.hero h1{font-size:28px}.nav{align-items:flex-start}.toolbar input,.toolbar select{width:100%}}
+
+</style></head>
+<body><header><div class="nav"><a class="brand" href="index.html" aria-label="Your College Name - Feedback Management System"><span class="college-logo">CLG</span><span class="brand-text"><span class="college-name">Your College Name</span><span class="system-name">Feedback Management System</span></span></a><nav class="navlinks"><a href="index.html" class="">Home</a><a href="about.html" class="">About</a><a href="feedback.html" class="">Feedback</a><a href="contact.html" class="active">Contact</a><a href="admin.html" class="">Admin</a></nav></div></header>
+<main>
+<section class="panel"><div class="eyebrow">Get in touch</div><h1>Contact Us</h1><p>For this college-project demo, use the feedback form to share questions, suggestions or concerns.</p>
+<h2>Project contact</h2><p class="muted">Email: feedback@example.com (sample address)</p><p class="muted">Note: This is a static offline website. The contact form below displays a local confirmation only and does not send email.</p>
+<form id="contactForm"><label for="contactName">Your name</label><input id="contactName" required><label for="contactEmail">Email</label><input id="contactEmail" type="email" required><label for="contactMessage">Message</label><textarea id="contactMessage" required></textarea><p><button class="btn" type="submit">Send Message</button></p><div id="contactNotice" aria-live="polite"></div></form></section>
+</main><footer>
+  <div class="footer-content">
+    <h3>Your College Name</h3>
+    <p>Feedback Management System</p>
+    <p class="small">© 2026 Your College Name. All Rights Reserved.</p>
+  </div>
+</footer>
+<script>
+const FEEDBACK_KEY = "college_feedback_website_items";
+const getFeedback = () => { try { return JSON.parse(localStorage.getItem(FEEDBACK_KEY) || "[]"); } catch { return []; } };
+const saveFeedback = items => localStorage.setItem(FEEDBACK_KEY, JSON.stringify(items));
+const byId = id => document.getElementById(id);
+const showMessage = (element, text, error=false) => { element.textContent=text; element.className=error?"notice error":"notice"; };
+
+</script><script>byId('contactForm').addEventListener('submit',e=>{e.preventDefault();showMessage(byId('contactNotice'),'Thank you. This demo does not send messages to a server.');byId('contactForm').reset();});</script></body></html>

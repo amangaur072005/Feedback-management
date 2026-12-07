@@ -1,0 +1,1232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HNIT | Feedback Management System</title>
+
+<style>
+:root {
+    --navy: #061b4b;
+    --blue: #0866e8;
+    --yellow: #ffdf00;
+    --ink: #10245d;
+    --light: #eef5ff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f7ff;
+    color: var(--ink);
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    border-bottom: 5px solid #dcecff;
+}
+
+.nav {
+    max-width: 1500px;
+    margin: auto;
+    padding: 12px 25px;
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.college-logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: white;
+    border: 3px solid var(--yellow);
+}
+
+.brand-divider {
+    height: 65px;
+    width: 3px;
+    background: white;
+}
+
+.college-name {
+    color: var(--yellow);
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.system-title {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+    border-left: 3px solid white;
+    padding-left: 20px;
+}
+
+.navlinks {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.navlinks a {
+    color: white;
+    text-decoration: none;
+    padding: 11px 13px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.navlinks a:hover,
+.navlinks a.active {
+    background: var(--blue);
+}
+
+main {
+    max-width: 1500px;
+    min-height: 70vh;
+    margin: auto;
+    padding: 18px 22px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* HOME BANNER */
+
+.hero {
+    min-height: 340px;
+    padding: 40px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+    linear-gradient(90deg,
+    rgba(4,31,91,.98),
+    rgba(4,68,166,.88) 55%,
+    rgba(4,68,166,.20)),
+    url("assets/campus-banner.jpg") center/cover;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 55px;
+    line-height: 1;
+    margin: 10px 0;
+    color: white;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--yellow);
+    font-style: italic;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.btn-yellow {
+    background: var(--yellow);
+    color: var(--navy);
+}
+
+.btn-white {
+    background: white;
+    color: var(--navy);
+}
+
+.btn-blue {
+    background: var(--blue);
+    color: white;
+}
+
+.btn-red {
+    background: #c62828;
+    color: white;
+}
+
+/* FEATURE CARDS */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin: 20px 0;
+}
+
+.feature {
+    background: white;
+    border: 1px solid #dce8fa;
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 5px 14px #0d377d1a;
+}
+
+.feature-icon {
+    background: #e4efff;
+    color: var(--blue);
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.feature h2 {
+    margin: 0 0 7px;
+    color: #08266b;
+    font-size: 21px;
+}
+
+.feature p {
+    margin: 0;
+}
+
+/* HOW IT WORKS */
+
+.how {
+    background: #eaf2ff;
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+.how h2 {
+    border-left: 6px solid var(--blue);
+    padding-left: 12px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    text-align: center;
+}
+
+.step-number {
+    background: var(--blue);
+    color: white;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: auto;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* PANELS AND FORMS */
+
+.panel {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    margin: 20px auto;
+    border: 1px solid #dce8fa;
+    box-shadow: 0 4px 12px #0d377d12;
+}
+
+.form-panel {
+    max-width: 780px;
+}
+
+.page-title {
+    color: #08266b;
+    font-size: 30px;
+    margin-top: 0;
+}
+
+.muted {
+    color: #64748b;
+}
+
+label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd8ec;
+    border-radius: 8px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.notice {
+    padding: 13px;
+    background: #e8f8ed;
+    color: #176638;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.error {
+    background: #fff0f0;
+    color: #a22;
+}
+
+/* DASHBOARD */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.stat {
+    background: #edf3ff;
+    padding: 17px;
+    border-radius: 9px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 26px;
+}
+
+.feedback-item {
+    background: white;
+    border: 1px solid #dce8fa;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 13px 0;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #e7f7ec;
+    color: #176638;
+    font-size: 12px;
+}
+
+.status.Reviewing {
+    background: #eaf0ff;
+    color: #244da8;
+}
+
+.status.Reviewed {
+    background: #e7f7ec;
+    color: #176638;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.toolbar input,
+.toolbar select {
+    width: auto;
+    flex: 1;
+    min-width: 180px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+    border-top: 4px solid var(--yellow);
+}
+
+.footer-college {
+    color: var(--yellow);
+    font-weight: bold;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.footer-system {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.footer-contact {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+
+.footer-contact a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-contact a:hover {
+    color: var(--yellow);
+}
+
+.footer-bottom {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #dbeafe;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .nav {
+        justify-content: center;
+    }
+
+    .system-title {
+        border: none;
+        padding: 0;
+        text-align: center;
+    }
+
+    .navlinks {
+        justify-content: center;
+    }
+}
+
+@media(max-width: 700px) {
+    .college-logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .college-name {
+        font-size: 14px;
+    }
+
+    .system-title {
+        font-size: 21px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .features,
+    .steps,
+    .stats,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navlinks a {
+        font-size: 12px;
+        padding: 9px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+<div class="nav">
+
+    <div class="brand">
+
+        <img src="logo.jpg"
+             alt="College Logo"
+             class="college-logo">
+
+        <div class="brand-divider"></div>
+
+        <div class="college-name">
+            Hukumchand Noble Institute<br>
+            of Science & Technology, Ajmer
+        </div>
+
+    </div>
+
+    <div class="system-title">
+        Feedback Management System
+    </div>
+
+    <nav class="navlinks">
+        <a class="active" onclick="showPage('home',this)">Home</a>
+        <a onclick="showPage('feedback',this)">Feedback</a>
+        <a onclick="showPage('track',this)">Track Feedback</a>
+        <a onclick="showPage('admin',this)">Admin</a>
+    </nav>
+
+</div>
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+        <div class="hero-content">
+
+            <h1>
+                Your Voice Matters.
+                <span>We're Here to Improve It.</span>
+            </h1>
+
+            <p>
+                Submit your feedback, share your suggestions
+                and help us make our college better.
+            </p>
+
+            <button class="btn btn-yellow"
+                onclick="showPage('feedback')">
+                ✎ Submit Feedback
+            </button>
+
+            <button class="btn btn-white"
+                onclick="showPage('track')">
+                Track Feedback
+            </button>
+
+        </div>
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="feature-icon">✎</div>
+            <div>
+                <h2>Easy Submission</h2>
+                <p>Share your feedback through a simple online form.</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">◷</div>
+            <div>
+                <h2>Track Anytime</h2>
+                <p>Check your feedback status using your reference number.</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">✓</div>
+            <div>
+                <h2>Clear Review</h2>
+                <p>Admin can review and update feedback status.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="how">
+
+        <h2>How it works</h2>
+
+        <div class="steps">
+
+            <div>
+                <div class="step-number">1</div>
+                <p>Submit your feedback.</p>
+            </div>
+
+            <div>
+                <div class="step-number">2</div>
+                <p>Save your reference number.</p>
+            </div>
+
+            <div>
+                <div class="step-number">3</div>
+                <p>Track your feedback status.</p>
+            </div>
+
+            <div>
+                <div class="step-number">4</div>
+                <p>Check admin updates.</p>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- FEEDBACK PAGE -->
+
+<section id="feedback" class="page">
+
+    <div class="panel form-panel">
+
+        <h1 class="page-title">Submit Your Feedback</h1>
+
+        <p class="muted">
+            Please fill in all required details.
+        </p>
+
+        <form id="feedbackForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Full Name *</label>
+                    <input id="name" required>
+                </div>
+
+                <div>
+                    <label>Email Address *</label>
+                    <input id="email" type="email" required>
+                </div>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Feedback Category *</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option>Academic</option>
+                        <option>Infrastructure</option>
+                        <option>Library</option>
+                        <option>Administration</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Rating *</label>
+                    <select id="rating" required>
+                        <option value="">Select Rating</option>
+                        <option>5 - Excellent</option>
+                        <option>4 - Very Good</option>
+                        <option>3 - Good</option>
+                        <option>2 - Fair</option>
+                        <option>1 - Needs Improvement</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <label>Your Feedback *</label>
+
+            <textarea id="message"
+                placeholder="Write your feedback here..."
+                required></textarea>
+
+            <button class="btn btn-blue" type="submit">
+                Submit Feedback
+            </button>
+
+            <div id="feedbackResult"></div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- TRACK FEEDBACK PAGE -->
+
+<section id="track" class="page">
+
+    <div class="panel form-panel">
+
+        <h1 class="page-title">Track Your Feedback</h1>
+
+        <p class="muted">
+            Enter the reference number received after submitting feedback.
+        </p>
+
+        <label>Reference Number</label>
+
+        <input id="trackRef"
+            placeholder="Example: HNIT-12345678">
+
+        <button class="btn btn-blue"
+            onclick="trackFeedback()">
+            Track Feedback
+        </button>
+
+        <div id="trackResult"></div>
+
+    </div>
+
+</section>
+
+<!-- ADMIN LOGIN PAGE -->
+
+<section id="admin" class="page">
+
+    <div class="panel form-panel">
+
+        <h1 class="page-title">Admin Login</h1>
+
+        <form id="loginForm">
+
+            <label>Username</label>
+            <input id="username" required autocomplete="username">
+
+            <label>Password</label>
+            <input id="password" type="password"
+                required autocomplete="current-password">
+
+            <button class="btn btn-blue" type="submit">
+                Login
+            </button>
+
+            <div id="loginResult"></div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- ADMIN DASHBOARD -->
+
+<section id="dashboard" class="page">
+
+    <div class="panel">
+
+        <h1 class="page-title">Admin Dashboard</h1>
+
+        <button class="btn btn-red" onclick="logout()">
+            Logout
+        </button>
+
+        <!-- UPDATED STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat">
+                Total Feedback
+                <strong id="totalCount">0</strong>
+            </div>
+
+            <div class="stat">
+                Reviewed
+                <strong id="reviewedCount">0</strong>
+            </div>
+
+            <div class="stat">
+                Reviewing
+                <strong id="reviewingCount">0</strong>
+            </div>
+
+        </div>
+
+        <!-- UPDATED FILTER -->
+
+        <div class="toolbar">
+
+            <input id="searchFeedback"
+                placeholder="Search feedback...">
+
+            <select id="statusFilter">
+                <option value="All">All Status</option>
+                <option value="Reviewed">Reviewed</option>
+                <option value="Reviewing">Reviewing</option>
+            </select>
+
+        </div>
+
+        <div id="feedbackRecords"></div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-college">
+        Hukumchand Noble Institute of Science & Technology, Ajmer
+    </div>
+
+    <div class="footer-system">
+        Feedback Management System
+    </div>
+
+    <div class="footer-contact">
+
+        <span>
+            📞 Contact Us:
+            <a href="tel:9375283642">9375283642</a>
+        </span>
+
+        <span>
+            ✉ Email:
+            <a href="mailto:hnit@gmail.com">hnit@gmail.com</a>
+        </span>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Hukumchand Noble Institute of Science & Technology, Ajmer.
+        All Rights Reserved.
+    </div>
+
+</footer>
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function showPage(page, link) {
+
+    if(page === "dashboard" &&
+       sessionStorage.getItem("hnitAdmin") !== "true") {
+        page = "admin";
+    }
+
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".navlinks a").forEach(a => {
+        a.classList.remove("active");
+    });
+
+    if(link) {
+        link.classList.add("active");
+    }
+
+    if(page === "dashboard") {
+        renderDashboard();
+    }
+
+    window.scrollTo(0,0);
+}
+
+/* STORAGE */
+
+const STORAGE_KEY = "hnit_feedback_records";
+
+function getFeedback() {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+}
+
+function saveFeedback(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+/* CONVERT OLD STATUSES */
+
+function updateOldFeedbackStatuses() {
+
+    const data = getFeedback();
+
+    let changed = false;
+
+    data.forEach(f => {
+
+        if(f.status === "Pending" || f.status === "Resolved") {
+            f.status = "Reviewed";
+            changed = true;
+        }
+
+    });
+
+    if(changed) {
+        saveFeedback(data);
+    }
+}
+
+updateOldFeedbackStatuses();
+
+/* SUBMIT FEEDBACK */
+
+document.getElementById("feedbackForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const reference =
+        "HNIT-" + Date.now().toString().slice(-8);
+
+    const feedback = {
+
+        reference: reference,
+
+        name: document.getElementById("name").value.trim(),
+
+        email: document.getElementById("email").value.trim(),
+
+        category: document.getElementById("category").value,
+
+        rating: document.getElementById("rating").value,
+
+        message: document.getElementById("message").value.trim(),
+
+        status: "Reviewed",
+
+        date: new Date().toLocaleString()
+
+    };
+
+    const data = getFeedback();
+
+    data.unshift(feedback);
+
+    saveFeedback(data);
+
+    const result = document.getElementById("feedbackResult");
+
+    result.className = "notice";
+
+    result.textContent =
+        "Feedback submitted successfully! Your Reference Number is: "
+        + reference + ". Please save this number.";
+
+    this.reset();
+
+});
+
+/* TRACK FEEDBACK */
+
+function trackFeedback() {
+
+    const ref = document.getElementById("trackRef")
+        .value.trim().toUpperCase();
+
+    const result = document.getElementById("trackResult");
+
+    const data = getFeedback();
+
+    const item = data.find(f =>
+        f.reference.toUpperCase() === ref
+    );
+
+    if(!item) {
+
+        result.className = "notice error";
+        result.textContent =
+            "Feedback not found. Please check your reference number.";
+
+        return;
+    }
+
+    result.className = "notice";
+
+    result.innerHTML =
+        "<strong>Feedback Found</strong><br>" +
+        "Name: " + escapeHTML(item.name) + "<br>" +
+        "Category: " + escapeHTML(item.category) + "<br>" +
+        "Date: " + escapeHTML(item.date) + "<br>" +
+        "Status: <strong>" + escapeHTML(item.status) + "</strong>";
+
+}
+
+/* ADMIN LOGIN */
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const username =
+        document.getElementById("username").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    const result = document.getElementById("loginResult");
+
+    if(username === "admin" && password === "admin123") {
+
+        sessionStorage.setItem("hnitAdmin", "true");
+
+        this.reset();
+
+        result.textContent = "";
+
+        showPage("dashboard");
+
+    } else {
+
+        result.className = "notice error";
+        result.textContent = "Invalid Username or Password.";
+
+    }
+
+});
+
+/* ADMIN DASHBOARD */
+
+function renderDashboard() {
+
+    if(sessionStorage.getItem("hnitAdmin") !== "true") {
+        showPage("admin");
+        return;
+    }
+
+    const data = getFeedback();
+
+    document.getElementById("totalCount").textContent =
+        data.length;
+
+    document.getElementById("reviewedCount").textContent =
+        data.filter(f => f.status === "Reviewed").length;
+
+    document.getElementById("reviewingCount").textContent =
+        data.filter(f => f.status === "Reviewing").length;
+
+    const search =
+        document.getElementById("searchFeedback").value.toLowerCase();
+
+    const filter =
+        document.getElementById("statusFilter").value;
+
+    const filtered = data.filter(f => {
+
+        const matchSearch =
+            (f.name + f.email + f.reference + f.category)
+            .toLowerCase().includes(search);
+
+        const matchStatus =
+            filter === "All" || f.status === filter;
+
+        return matchSearch && matchStatus;
+
+    });
+
+    const records =
+        document.getElementById("feedbackRecords");
+
+    records.innerHTML = "";
+
+    if(filtered.length === 0) {
+        records.textContent = "No feedback records found.";
+        return;
+    }
+
+    filtered.forEach(f => {
+
+        const item = document.createElement("div");
+
+        item.className = "feedback-item";
+
+        item.innerHTML = `
+            <h3>${escapeHTML(f.name)}</h3>
+
+            <p><strong>Reference:</strong>
+            ${escapeHTML(f.reference)}</p>
+
+            <p><strong>Email:</strong>
+            ${escapeHTML(f.email)}</p>
+
+            <p><strong>Category:</strong>
+            ${escapeHTML(f.category)}</p>
+
+            <p><strong>Rating:</strong>
+            ${escapeHTML(f.rating)}</p>
+
+            <p>${escapeHTML(f.message)}</p>
+
+            <p><strong>Date:</strong>
+            ${escapeHTML(f.date)}</p>
+
+            <span class="status ${f.status}">
+                ${escapeHTML(f.status)}
+            </span>
+
+            <div class="toolbar">
+
+                <select id="status-${f.reference}">
+                    <option value="Reviewed"
+                        ${f.status === "Reviewed" ? "selected" : ""}>
+                        Reviewed
+                    </option>
+
+                    <option value="Reviewing"
+                        ${f.status === "Reviewing" ? "selected" : ""}>
+                        Reviewing
+                    </option>
+                </select>
+
+                <button class="btn btn-blue"
+                    onclick="updateStatus('${f.reference}')">
+                    Update Status
+                </button>
+
+                <button class="btn btn-red"
+                    onclick="deleteFeedback('${f.reference}')">
+                    Delete
+                </button>
+
+            </div>
+        `;
+
+        records.appendChild(item);
+
+    });
+
+}
+
+/* UPDATE STATUS */
+
+function updateStatus(reference) {
+
+    const select =
+        document.getElementById("status-" + reference);
+
+    const data = getFeedback();
+
+    const updated = data.map(f => {
+
+        if(f.reference === reference) {
+            f.status = select.value;
+        }
+
+        return f;
+
+    });
+
+    saveFeedback(updated);
+
+    renderDashboard();
+
+}
+
+/* DELETE FEEDBACK */
+
+function deleteFeedback(reference) {
+
+    if(!confirm("Are you sure you want to delete this feedback?")) {
+        return;
+    }
+
+    const data = getFeedback().filter(f =>
+        f.reference !== reference
+    );
+
+    saveFeedback(data);
+
+    renderDashboard();
+
+}
+
+/* SEARCH AND FILTER */
+
+document.getElementById("searchFeedback")
+.addEventListener("input", renderDashboard);
+
+document.getElementById("statusFilter")
+.addEventListener("change", renderDashboard);
+
+/* LOGOUT */
+
+function logout() {
+
+    sessionStorage.removeItem("hnitAdmin");
+
+    showPage("admin");
+
+}
+
+/* SAFE TEXT DISPLAY */
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, function(c) {
+
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[c];
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
+
